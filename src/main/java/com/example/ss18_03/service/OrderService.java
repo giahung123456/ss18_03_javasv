@@ -24,13 +24,13 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
 
-    // 1. Tạo đơn hàng mới
+
     @Transactional
     public Order createOrder(OrderRequest orderRequest, User user) {
         Order order = new Order();
         order.setUser(user);
         order.setCreatedDate(LocalDateTime.now());
-        order.setStatus("PENDING"); // Mặc định là Chờ xử lý
+        order.setStatus("PENDING");
 
         BigDecimal totalMoney = BigDecimal.ZERO;
         List<OrderItem> orderItems = new ArrayList<>();
@@ -39,7 +39,6 @@ public class OrderService {
             Product product = productRepository.findById(itemReq.getProductId())
                     .orElseThrow(() -> new RuntimeException("Không tìm thấy sản phẩm với ID: " + itemReq.getProductId()));
 
-            // Tính tổng tiền cho từng sản phẩm và cộng dồn vào hóa đơn
             BigDecimal itemTotal = product.getPrice().multiply(BigDecimal.valueOf(itemReq.getQuantity()));
             totalMoney = totalMoney.add(itemTotal);
 
@@ -59,22 +58,22 @@ public class OrderService {
         return orderRepository.save(order);
     }
 
-    // 2. Xem lịch sử đơn hàng của bản thân khách hàng
+
     public List<Order> getMyOrderHistory(User user) {
         return orderRepository.findByUserOrderByCreatedDateDesc(user);
     }
 
-    // 3. Xem tất cả đơn hàng hệ thống (Staff / Admin)
+
     public List<Order> getAllOrders() {
         return orderRepository.findAll();
     }
 
-    // 4. Cập nhật trạng thái đơn hàng (Staff)
+
     public Order updateOrderStatus(Long orderId, String status) {
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy đơn hàng với ID: " + orderId));
 
-        // Bạn có thể chuẩn hóa chữ hoa/thường: CONFIRMED, DELIVERED, CANCELLED...
+
         order.setStatus(status.toUpperCase());
         return orderRepository.save(order);
     }

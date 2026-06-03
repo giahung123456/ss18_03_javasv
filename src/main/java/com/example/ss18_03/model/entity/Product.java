@@ -29,10 +29,9 @@ public class Product {
     @NotNull(message = "Giá sản phẩm không được để trống")
     @Positive(message = "Giá sản phẩm phải lớn hơn 0")
     @Column(nullable = false)
-    private BigDecimal price; // Dùng BigDecimal để đảm bảo tính toán tiền tệ chính xác, không dùng double/float
-
+    private BigDecimal price;
     @NotBlank(message = "Kích thước (Size) không được để trống")
-    private String size; // Ví dụ: M, L, XL
+    private String size;
 
-    private String toppings; // Ví dụ: Trân châu hoàng kim, thạch củ năng, kem cheese
+    private String toppings;
 }

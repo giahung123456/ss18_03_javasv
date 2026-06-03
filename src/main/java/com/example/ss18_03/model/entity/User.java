@@ -38,38 +38,36 @@ public class User implements UserDetails {
 
     @NotBlank(message = "Vai trò không được để trống")
     @Column(nullable = false)
-    private String role; // Sẽ nhận các giá trị: ROLE_USER, ROLE_STAFF, ROLE_ADMIN
-
-    // --- CÁC HÀM TRIỂN KHAI TỪ USERDETAILS CỦA SPRING SECURITY ---
+    private String role;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        // Chuyển đổi chuỗi quyền từ DB thành đối tượng SimpleGrantedAuthority của Spring Security
+
         return List.of(new SimpleGrantedAuthority(role));
     }
 
     @Override
     public String getUsername() {
-        return email; // Sử dụng email làm tài khoản đăng nhập chính
+        return email;
     }
 
     @Override
     public boolean isAccountNonExpired() {
-        return true; // Tài khoản không bị hết hạn
+        return true;
     }
 
     @Override
     public boolean isAccountNonLocked() {
-        return true; // Tài khoản không bị khóa
+        return true;
     }
 
     @Override
     public boolean isCredentialsNonExpired() {
-        return true; // Mật khẩu không bị hết hạn hiệu lực
+        return true;
     }
 
     @Override
     public boolean isEnabled() {
-        return true; // Tài khoản đang ở trạng thái kích hoạt
+        return true;
     }
 }

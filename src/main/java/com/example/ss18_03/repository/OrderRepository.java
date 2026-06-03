@@ -7,6 +7,6 @@ import java.util.List;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
-    // Tìm lịch sử đơn hàng dựa theo User
+
     List<Order> findByUserOrderByCreatedDateDesc(User user);
 }
